@@ -10,6 +10,15 @@ jobs:
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Abrir o executavel que esta no repositorio
+        shell: pwsh
+        timeout-minutes: 5
+        run: |
+          $p = Start-Process -FilePath "./CopaFuscaRegistro.exe" -ArgumentList "--janela","--autoteste","--ignore-gpu-blocklist","--enable-unsafe-swiftshader" -PassThru
+          $abriu = $false
+          while (-not $p.HasExited) { if (Get-Process | Where-Object { $_.MainWindowTitle -like "*Copa Fusca*" }) { $abriu = $true }; Start-Sleep -Milliseconds 300 }
+          Write-Host "janela aberta: $abriu, codigo: $($p.ExitCode)"
+          if (-not $abriu -or $p.ExitCode -ne 0) { throw "O executavel do repositorio nao chegou ao menu" }
       - uses: actions/setup-node@v4
         with:
           node-version: 22

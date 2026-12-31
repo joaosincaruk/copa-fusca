@@ -4,6 +4,8 @@ const pkg=JSON.parse(fs.readFileSync('package.json','utf8')),out=path.resolve('d
 const keep=[/^$/,/^\/package\.json$/,/^\/electron(\/|$)/,/^\/public$/,/^\/public\/(index\.html|style\.css|game\.js|CREDITOS\.txt)$/,/^\/public\/(assets|fonts)(\/|$)/];
 const [dir]=await packager({dir:'.',out,name:'Copa Fusca Registro',executableName:'CopaFuscaRegistro',platform:'win32',arch:'x64',asar:true,prune:true,icon:'build/icon.ico',overwrite:true,appVersion:pkg.version,ignore:f=>!keep.some(r=>r.test(f)),win32metadata:{CompanyName:'Copa Fusca',FileDescription:'Copa Fusca Registro',ProductName:'Copa Fusca Registro'}});
 for(const f of fs.readdirSync(path.join(dir,'locales')))if(!/^(pt-BR|en-US)\.pak$/.test(f))fs.rmSync(path.join(dir,'locales',f));
+// so servem para WebGPU, que o jogo nao usa; sem eles o arquivo unico cabe no limite de 100 MB do GitHub
+for(const f of['dxcompiler.dll','dxil.dll'])fs.rmSync(path.join(dir,f),{force:true});
 fs.writeFileSync(path.join(out,'builder.json'),JSON.stringify({appId:'br.copafusca.registro',productName:'Copa Fusca Registro',directories:{output:out},win:{icon:path.resolve('build/icon.ico'),signAndEditExecutable:false},portable:{artifactName:'CopaFuscaRegistro.exe',splashImage:null},compression:'normal',publish:null}));
 await build({targets:Platform.WINDOWS.createTarget(['portable'],Arch.x64),prepackaged:dir,config:path.join(out,'builder.json'),publish:'never'});
 const zip=path.join(out,'CopaFuscaRegistro-windows.zip');if(process.platform==='win32')execFileSync('powershell',['-NoProfile','-Command',`Compress-Archive -Path '${dir}\\*' -DestinationPath '${zip}'`]);else execFileSync('zip',['-qr9',zip,path.basename(dir)],{cwd:out});

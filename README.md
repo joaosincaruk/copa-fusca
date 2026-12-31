@@ -4,11 +4,11 @@ Corrida de Fusca no Kartódromo de Registro-SP, para Windows. Você larga em úl
 
 ## Jogar
 
-1. Abra a aba **Releases** deste repositório e baixe `CopaFuscaRegistro.exe`.
-2. Dê dois cliques. Não precisa instalar nada. A primeira abertura demora um pouco mais, porque o arquivo se descompacta sozinho.
-3. O Windows pode mostrar "O Windows protegeu o computador", porque o executável não tem assinatura digital paga. Clique em **Mais informações** e depois em **Executar assim mesmo**.
+1. **[Baixe o jogo](https://github.com/joaosincaruk/copa-fusca/raw/main/CopaFuscaRegistro.exe)** (100 MB). É o arquivo `CopaFuscaRegistro.exe` deste repositório.
+2. Dê dois cliques nele. Não precisa instalar nada. A primeira abertura demora um pouco mais, porque o arquivo se descompacta sozinho.
+3. Se o Windows mostrar "O Windows protegeu o computador", clique em **Mais informações** e depois em **Executar assim mesmo**. O aviso aparece porque o executável não tem assinatura digital paga.
 
-Se o antivírus reclamar do arquivo único, baixe `CopaFuscaRegistro-windows.zip`, extraia a pasta e abra o `CopaFuscaRegistro.exe` que está dentro dela.
+Também dá para baixar o repositório inteiro em **Code > Download ZIP**, extrair e abrir o `CopaFuscaRegistro.exe` da pasta.
 
 Requisitos: Windows 10 ou 11 de 64 bits e uma placa de vídeo com WebGL 2 (praticamente qualquer uma dos últimos dez anos). Se ficar lento, use **Gráficos: Baixo**.
 
@@ -53,7 +53,7 @@ npm start
 npm run dist
 ```
 
-`npm start` abre o jogo; `npm run dist` gera o executável e o zip em `dist/`.
+`npm start` abre o jogo; `npm run dist` gera o executável e o zip em `dist/`. Para atualizar o jogo que as pessoas baixam, copie `dist/CopaFuscaRegistro.exe` para a raiz do repositório.
 
 | Pasta | O que tem |
 | --- | --- |
