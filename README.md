@@ -22,7 +22,7 @@ Requisitos: Windows 10 ou 11 de 64 bits e uma placa de vídeo com WebGL 2 (prati
 | B | olhar para trás |
 | R | voltar para a pista |
 | Q / E | reduzir / subir marcha no câmbio manual |
-| M | som |
+| M | liga e desliga o som, inclusive a música do menu |
 | F11 | tela cheia |
 | Esc | pausa |
 
@@ -63,6 +63,7 @@ npm run dist
 | `src/track.js`, `src/world.js` | pista e cenário |
 | `src/car.js` | carro, pinturas, lista de rivais (`GRID`) |
 | `src/audio.js` | motor boxer e sons, todos sintetizados |
+| `src/music.js` | música de abertura (`public/assets/intro.mp3`) |
 | `public/assets/` | pista medida, modelos e bandeiras |
 | `tools/` | geração da pista, conversão do mod, testes e empacotamento |
 

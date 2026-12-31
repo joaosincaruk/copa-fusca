@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import {loadTrack,Layout,T,BOUNDS} from './track.js';import {buildWorld} from './world.js';import {setupScene} from './scene.js';
-import {loadCars,CarVisual,GRID,SCALE} from './car.js';import {Car,Colliders,carCar,DT} from './physics.js';import {Driver} from './ai.js';import {Audio} from './audio.js';import {Input} from './input.js';import {Fx} from './fx.js';
+import {loadCars,CarVisual,GRID,SCALE} from './car.js';import {Car,Colliders,carCar,DT} from './physics.js';import {Driver} from './ai.js';import {Audio} from './audio.js';import {Music} from './music.js';import {Input} from './input.js';import {Fx} from './fx.js';
 import {clamp,lerp,fmt,rng} from './util.js';
 const $=i=>document.getElementById(i),store={get(k,d){try{return JSON.parse(localStorage.getItem('cf.'+k))??d}catch{return d}},set(k,v){try{localStorage.setItem('cf.'+k,JSON.stringify(v))}catch{}}};
 const QUAL={alta:{hi:true,veg:1,grass:45000,pr:1.5,sh:true},media:{hi:false,veg:.75,grass:16000,pr:1,sh:true},baixa:{hi:false,veg:.45,grass:0,pr:.8,sh:false}};
@@ -11,7 +11,9 @@ const camP=new THREE.Vector3(),camT=new THREE.Vector3();let camYaw=0,shake=0,fov
 const COLS=['#2a86c4','#c8201c','#f2b807','#f3efe2','#1f6b43','#e8641b','#8fc3d6','#16181b','#7a1f3d','#d98aa6'];
 const myDef=()=>({name:cfg.nome||'Você',num:cfg.num,a:cfg.a,b:cfg.b,style:cfg.style,sp:0,helmet:cfg.a===cfg.b?'#ffe100':cfg.b});
 const prog=(p,t)=>{$('lp').style.width=p*100+'%';if(t)$('lt').textContent=t};const tick=()=>new Promise(r=>setTimeout(r,30));
-async function boot(){try{
+const music=new Music();
+function setMute(m){if(m!==!audio.vol)audio.mute();music.mute(m);store.set('mudo',m);$('som').textContent=m?'Som: desligado':'Som: ligado';$('som').setAttribute('aria-pressed',!m)}
+async function boot(){try{music.play();music.load('assets/intro.mp3');setMute(store.get('mudo',false));$('som').onclick=()=>setMute(!!audio.vol);
  await Promise.all(['40px Yellowtail','500 20px Jost','700 20px Jost','900 40px Jost'].map(f=>document.fonts.load(f)));
  R=new THREE.WebGLRenderer({canvas:$('gl'),antialias:cfg.qual!=='baixa',powerPreference:'high-performance'});
  await loadTrack('assets/track.json');prog(.15);let n=0;await loadCars('assets/',()=>prog(.15+.5*(++n/7)));cam=new THREE.PerspectiveCamera(60,1,.12,3800);resize();addEventListener('resize',resize);
@@ -39,14 +41,14 @@ function buildMenu(){const o=$('opts');for(const[k,l,it]of OPTS){const r=documen
 const sync=()=>{for(const r of $('opts').children)r.style.visibility=cfg.modo==='treino'&&['voltas','rivais','nivel'].includes(r.dataset.k)?'hidden':''};
 const paint=()=>{if(me&&state==='menu')me.vis.repaint(myDef(),2048)};
 function showroom(){clearCars();addCar(myDef(),0,true);const D=GRID;for(let i=0;i<4;i++)addCar(D[i],i+2,false);W.setLights(0);W.setBoard(['KARTÓDROMO DE REGISTRO','COPA FUSCA',`TRAÇADO ${cfg.pista==='completo'?'COMPLETO':'EXTERNO'}`,`${Math.round(lay.len)} METROS`,'BOA PROVA!'])}
-function toMenu(){state='menu';input.active=false;$('hud').hidden=$('pause').hidden=$('res').hidden=true;$('menu').hidden=false;showroom()}
+function toMenu(){state='menu';music.play();input.active=false;$('hud').hidden=$('pause').hidden=$('res').hidden=true;$('menu').hidden=false;showroom()}
 // ---------- corrida ----------
-async function start(){fA=fN=0;audio.init();audio.ctx.resume?.();document.activeElement?.blur();$('menu').hidden=true;$('res').hidden=$('pause').hidden=true;await rebuild();clearCars();fx.last.clear();const tr=cfg.modo==='treino',n=tr?0:cfg.rivais,[a,b]=SKILL[cfg.nivel],r=rng(Date.now()&0xffff);
+async function start(){music.stop();fA=fN=0;audio.init();audio.ctx.resume?.();document.activeElement?.blur();$('menu').hidden=true;$('res').hidden=$('pause').hidden=true;await rebuild();clearCars();fx.last.clear();const tr=cfg.modo==='treino',n=tr?0:cfg.rivais,[a,b]=SKILL[cfg.nivel],r=rng(Date.now()&0xffff);
  const ds=GRID.slice().sort(()=>r()-.5).slice(0,n);ds.forEach((d,i)=>{const c=addCar(d,i,false);c.drv=new Driver(c.car,lay,lerp(b,a,n>1?i/(n-1):.5)+(r()-.5)*.012,i+1)});addCar(myDef(),n,true);me.car.grip=1.04;me.car.help=.8;me.auto=new Driver(me.car,lay,.93,9);
  race={t:-5.2,go:false,train:tr,laps:tr?999:cfg.voltas,order:[],lastPos:0,wait:.4+r()*.9,done:false,rec:store.get('rec.'+cfg.pista,null)};state='race';input.active=true;input.s=input.t=input.b=0;$('hud').hidden=false;$('hb').replaceChildren();camYaw=me.car.yaw;tvT=0;fov=62;snapCam();msg(tr?'Treino livre':'');$('hint').textContent=tr?'C câmera · R volta à pista · Esc pausa':'';mapBg()}
 let msgT=0;function msg(t,d=1.6,c=''){const m=$('msg');m.textContent=t;m.style.opacity=t?1:0;m.style.color=c;msgT=d}
 function pauseT(f){if(state==='race'&&f!==false){state='pause';$('pause').hidden=false;$('pr').focus()}else if(state==='pause'){state='race';$('pause').hidden=true;document.activeElement?.blur()}}
-input.on('Escape',()=>pauseT());input.on('KeyP',()=>pauseT());input.on('KeyC',()=>{camMode=(camMode+1)%5;store.set('cam',camMode);snapCam()});input.on('KeyR',()=>state==='race'&&me&&rescue(me));input.on('KeyM',()=>audio.mute());input.on('KeyQ',()=>me?.car.shift(-1));input.on('KeyE',()=>me?.car.shift(1));
+input.on('Escape',()=>pauseT());input.on('KeyP',()=>pauseT());input.on('KeyC',()=>{camMode=(camMode+1)%5;store.set('cam',camMode);snapCam()});input.on('KeyR',()=>state==='race'&&me&&rescue(me));input.on('KeyM',()=>setMute(!!audio.vol));input.on('KeyQ',()=>me?.car.shift(-1));input.on('KeyE',()=>me?.car.shift(1));
 $('pr').onclick=()=>pauseT();$('pn').onclick=()=>start();$('pm').onclick=toMenu;if(/Electron/.test(navigator.userAgent)){$('sair').hidden=false;$('sair').onclick=()=>close()}$('ra').onclick=()=>start();$('rm').onclick=toMenu;addEventListener('blur',()=>{if(state==='race'&&!window.__test)pauseT()});
 function rescue(c){let i=c.p.i;const l=lay.line[i],q=lay.line[(i+1)%lay.n];c.car.reset(l[0],l[1],Math.atan2(-(q[0]-l[0]),-(q[1]-l[1])));c.car.auto=c.isMe?cfg.cambio==='auto':true;c.lost=0;c.prev=[c.car.x,c.car.z,c.car.yaw];if(c.isMe){camYaw=c.car.yaw;snapCam()}}
 function progress(c){const p=lay.project(c.car.x,c.car.z,c.p.i);let ds=p.s-c.p.s;if(ds>lay.len/2)ds-=lay.len;if(ds<-lay.len/2)ds+=lay.len;c.p=p;if(Math.abs(ds)<14)c.D+=ds;c.dir=lerp(c.dir||0,Math.sign(ds)*Math.min(1,Math.abs(ds)*60),.02);
@@ -94,5 +96,5 @@ function render(dt){let s={x:0,z:0,yaw:0};const al=state==='race'&&race?.go?acc/
  fx.o.material.uniforms.h.value=innerHeight*R.getPixelRatio()/(2*Math.tan(cam.fov*Math.PI/360));R.render(scene,cam)}
 function frame(dt){if(state==='load'||!scene)return;clock+=dt;if(state==='race'){simulate(dt);if(state==='race'){effects(dt);hud(dt)}}if(!me)return;render(dt);const f=me.car.fwd;audio.frame(me.car,cars.filter(c=>c!==me).map(c=>c.car),{x:cam.position.x,z:cam.position.z,rx:-f[1],rz:f[0]},camMode===2,state==='race')}
 function loop(t){requestAnimationFrame(loop);if(window.__test)return;const dt=Math.min(.1,(t-last)/1000||.016);last=t;frame(dt);adapt(dt)}
-if(location.hash==='#teste'){window.__test=1;window.G={cfg,start,frame,get cars(){return cars},get me(){return me},get race(){return race},get state(){return state},get lay(){return lay},get col(){return col},stepRace,input,R,setCam(c){camMode=c;snapCam()},auto(){me.drv=me.auto},toMenu,rebuild,hud}}
+if(/^#(teste|espia)$/.test(location.hash)){window.__test=location.hash==='#teste';window.G={cfg,music,audio,start,frame,get cars(){return cars},get me(){return me},get race(){return race},get state(){return state},get lay(){return lay},get col(){return col},stepRace,input,R,setCam(c){camMode=c;snapCam()},auto(){me.drv=me.auto},toMenu,rebuild,hud}}
 boot();

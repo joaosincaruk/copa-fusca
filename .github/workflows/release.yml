@@ -16,6 +16,13 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run dist
+      - name: Abrir o jogo e esperar o menu
+        shell: pwsh
+        timeout-minutes: 5
+        run: |
+          $exe = "dist/Copa Fusca Registro-win32-x64/CopaFuscaRegistro.exe"
+          $p = Start-Process -FilePath $exe -ArgumentList "--janela","--autoteste","--ignore-gpu-blocklist","--enable-unsafe-swiftshader" -PassThru -Wait
+          if ($p.ExitCode -ne 0) { throw "O jogo nao chegou ao menu (codigo $($p.ExitCode))" }
       - uses: actions/upload-artifact@v4
         with:
           name: CopaFuscaRegistro

@@ -7,6 +7,8 @@ de terceiros que vinham no mod foram retiradas. Todos os direitos sao do autor d
 Mapa do entorno e referencia do tracado: (c) colaboradores do OpenStreetMap, licenca ODbL.
 https://www.openstreetmap.org/copyright
 
+Musica de abertura: COPAFUSCAINTRO, fornecida pelo dono do projeto.
+
 Fontes: Jost (The Jost Project Authors, SIL Open Font License 1.1) e Yellowtail (Apache 2.0).
 Motor grafico: three.js (MIT). Aplicativo: Electron (MIT) e Chromium.
 

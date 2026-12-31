@@ -13,6 +13,8 @@ function open(){
   win.webContents.on('before-input-event',(e,k)=>{if(k.type!=='keyDown')return;if(k.key==='F11'||(k.alt&&k.key==='Enter')){win.setFullScreen(!win.isFullScreen());e.preventDefault()}else if(k.key==='F12')win.webContents.toggleDevTools()});
   win.webContents.setWindowOpenHandler(({url})=>{if(/^https:/.test(url))shell.openExternal(url);return{action:'deny'}});
   win.webContents.on('will-navigate',(e,u)=>{if(!u.startsWith('copafusca://'))e.preventDefault()});
+  // --autoteste: abre, espera o menu ficar pronto e sai com codigo 0 (ok) ou 1 (falhou)
+  if(process.argv.includes('--autoteste')){const t0=Date.now(),iv=setInterval(async()=>{const ok=await win.webContents.executeJavaScript("document.getElementById('load').hidden&&!document.getElementById('menu').hidden").catch(()=>false);if(ok||Date.now()-t0>120000){clearInterval(iv);app.exit(ok?0:1)}},1000)}
   win.loadURL('copafusca://jogo/index.html');
 }
 app.on('second-instance',()=>{if(win){if(win.isMinimized())win.restore();win.focus()}});
