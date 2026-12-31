@@ -60,7 +60,7 @@ export class CarVisual{
  update(s,dt){this.group.position.set(s.x,s.y||0,s.z);this.group.rotation.y=s.yaw;this.tilt.rotation.set(s.pitch||0,0,s.roll||0);this.tilt.position.y=s.heave||0;const o=this.lods[this.cur];for(let i=0;i<4;i++){this.spin[i]-=(s.wv?s.wv[i]:0)*dt/.318;o.wheels[i][1].rotation.x=this.spin[i]%TAU;o.wheels[i][0].rotation.y=i<2?s.delta||0:0;o.wheels[i][0].position.y=.36*SCALE+(s.bump?s.bump[i]:0)}
   if(o.steer){o.steer.rotation.z=(s.delta||0)*8.5;o.fc_sm_.rotation.z=-Math.min(Math.abs(s.speed||0)*3.6/120,1.12)*270*Math.PI/180;o.fc_rpm.rotation.z=(10-Math.min((s.rpm||0)/500/16,1)*250)*Math.PI/180}
   const br=s.brakeOn?1:0;this.mats.tail.emissiveIntensity=.06+br*2.6;this.mats.lensr.emissiveIntensity=br*1.5}
- dispose(){this.group.removeFromParent();this.mats.paint.map.dispose();this.mats.paint.dispose()}
+ dispose(){this.group.removeFromParent();this.mats.paint.map.dispose();this.mats.paint.dispose();this.mats.plate.map.dispose();this.mats.plate.dispose()}
 }
 // sombra de contato: escurece o asfalto embaixo do carro
 const BLOBG=new THREE.PlaneGeometry(2.3,4.7).rotateX(-Math.PI/2);let BM;function blobMat(){if(BM)return BM;const c=document.createElement('canvas');c.width=128;c.height=256;const g=c.getContext('2d'),im=g.createImageData(128,256);for(let y=0;y<256;y++)for(let x=0;x<128;x++){const u=Math.abs(x/127*2-1),v=Math.abs(y/255*2-1),f=(a,b,t)=>{t=Math.min(1,Math.max(0,(t-a)/(b-a)));return 1-t*t*(3-2*t)};im.data[(y*128+x)*4+3]=205*f(.5,1,u)*f(.66,1,v)}g.putImageData(im,0,0);return BM=new THREE.MeshBasicMaterial({color:0x05070a,map:new THREE.CanvasTexture(c),transparent:true,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-6,polygonOffsetUnits:-6,fog:false})}

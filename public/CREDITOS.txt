@@ -8,6 +8,7 @@ Mapa do entorno e referencia do tracado: (c) colaboradores do OpenStreetMap, lic
 https://www.openstreetmap.org/copyright
 
 Musica de abertura: COPAFUSCAINTRO, fornecida pelo dono do projeto.
+Musicas de vitoria e de derrota: COPAFUSCAVENCEDOR e COPAFUSCAPERDEDOR, fornecidas pelo dono do projeto.
 
 Fontes: Jost (The Jost Project Authors, SIL Open Font License 1.1) e Yellowtail (Apache 2.0).
 Motor grafico: three.js (MIT). Aplicativo: Electron (MIT) e Chromium.

@@ -12,6 +12,10 @@ Também dá para baixar o repositório inteiro em **Code > Download ZIP**, extra
 
 Requisitos: Windows 10 ou 11 de 64 bits e uma placa de vídeo com WebGL 2 (praticamente qualquer uma dos últimos dez anos). Se ficar lento, use **Gráficos: Baixo**.
 
+## Fim de corrida
+
+Quem ganha sobe no pódio, com troféu, confete e os outros Fuscas no escuro. Quem chega do 2º lugar para baixo vai parar no ferro-velho, na chuva, e ouve o que merece.
+
 ## Controles
 
 | Tecla | Ação |
@@ -63,7 +67,8 @@ npm run dist
 | `src/track.js`, `src/world.js` | pista e cenário |
 | `src/car.js` | carro, pinturas, lista de rivais (`GRID`) |
 | `src/audio.js` | motor boxer e sons, todos sintetizados |
-| `src/music.js` | música de abertura (`public/assets/intro.mp3`) |
+| `src/music.js` | músicas de abertura, vitória e derrota (`public/assets/intro.mp3`, `vitoria.mp3`, `derrota.mp3`) |
+| `src/finale.js` | cenas finais (pódio e ferro-velho) e as frases de cada resultado |
 | `public/assets/` | pista medida, modelos e bandeiras |
 | `tools/` | geração da pista, conversão do mod, testes e empacotamento |
 
