@@ -4,6 +4,10 @@ Corrida de Fusca no Kartódromo de Registro-SP, para Windows. Você larga em úl
 
 ## Jogar
 
+**No navegador, sem baixar nada:** <https://joaosincaruk.github.io/copa-fusca/> (no computador, com teclado ou controle).
+
+**No Windows, com o jogo baixado:**
+
 1. **[Baixe o jogo](https://github.com/joaosincaruk/copa-fusca/raw/main/CopaFuscaRegistro.exe)** (100 MB). É o arquivo `CopaFuscaRegistro.exe` deste repositório.
 2. Dê dois cliques nele. Não precisa instalar nada. A primeira abertura demora um pouco mais, porque o arquivo se descompacta sozinho.
 3. Se o Windows mostrar "O Windows protegeu o computador", clique em **Mais informações** e depois em **Executar assim mesmo**. O aviso aparece porque o executável não tem assinatura digital paga.
