@@ -10,15 +10,6 @@ jobs:
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Abrir o executavel que esta no repositorio
-        shell: pwsh
-        timeout-minutes: 5
-        run: |
-          $p = Start-Process -FilePath "./CopaFuscaRegistro.exe" -ArgumentList "--janela","--autoteste","--ignore-gpu-blocklist","--enable-unsafe-swiftshader" -PassThru
-          $abriu = $false
-          while (-not $p.HasExited) { if (Get-Process | Where-Object { $_.MainWindowTitle -like "*Copa Fusca*" }) { $abriu = $true }; Start-Sleep -Milliseconds 300 }
-          Write-Host "janela aberta: $abriu, codigo: $($p.ExitCode)"
-          if (-not $abriu -or $p.ExitCode -ne 0) { throw "O executavel do repositorio nao chegou ao menu" }
       - uses: actions/setup-node@v4
         with:
           node-version: 22
@@ -32,6 +23,18 @@ jobs:
           $exe = "dist/Copa Fusca Registro-win32-x64/CopaFuscaRegistro.exe"
           $p = Start-Process -FilePath $exe -ArgumentList "--janela","--autoteste","--ignore-gpu-blocklist","--enable-unsafe-swiftshader" -PassThru -Wait
           if ($p.ExitCode -ne 0) { throw "O jogo nao chegou ao menu (codigo $($p.ExitCode))" }
+      - name: Abrir o arquivo unico e o que esta no repositorio
+        shell: pwsh
+        timeout-minutes: 6
+        run: |
+          foreach ($exe in "./dist/CopaFuscaRegistro.exe", "./CopaFuscaRegistro.exe") {
+            $p = Start-Process -FilePath $exe -ArgumentList "--janela","--autoteste","--ignore-gpu-blocklist","--enable-unsafe-swiftshader" -PassThru
+            $null = $p.Handle
+            $abriu = $false
+            while (-not $p.HasExited) { if (Get-Process | Where-Object { $_.MainWindowTitle -like "*Copa Fusca*" }) { $abriu = $true }; Start-Sleep -Milliseconds 200 }
+            Write-Host "$exe - janela aberta: $abriu, codigo: $($p.ExitCode)"
+            if (-not $abriu -or $p.ExitCode -ne 0) { throw "$exe nao chegou ao menu" }
+          }
       - uses: actions/upload-artifact@v4
         with:
           name: CopaFuscaRegistro
