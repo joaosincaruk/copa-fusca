@@ -73,4 +73,4 @@ Para publicar uma versão, crie uma tag `v1.0.1` (por exemplo) e envie ao GitHub
 
 ## Créditos e direitos
 
-Veja [`public/CREDITOS.txt`](public/CREDITOS.txt). O modelo do Fusca é um mod de GTA San Andreas feito por **LZK / LZK's Workshop**, e a licença dele não autoriza claramente a redistribuição. Mantenha o repositório privado, entre amigos, ou peça autorização ao autor antes de torná-lo público.
+Veja [`public/CREDITOS.txt`](public/CREDITOS.txt). O modelo do Fusca é um mod de GTA San Andreas feito por **LZK / LZK's Workshop**, e a licença dele não autoriza claramente a redistribuição. Os direitos do modelo continuam sendo do autor. Se você é o autor e quer ajustar o crédito ou retirar o modelo, abra uma issue.
