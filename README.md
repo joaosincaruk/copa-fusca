@@ -69,7 +69,7 @@ npm run dist
 
 Os scripts `tools/dff_parse.py`, `txd_extract.py`, `car_groups.py` e `make_glb.mjs` só servem para converter de novo o mod original, que não está no repositório.
 
-Para publicar uma versão, crie uma tag `v1.0.1` (por exemplo) e envie ao GitHub: o fluxo em `.github/workflows/release.yml` gera o executável no Windows e o anexa à Release.
+Para publicar uma versão, crie uma Release no GitHub com uma tag nova, como `v1.0.1`. O fluxo em `.github/workflows/release.yml` gera o executável no Windows, confere se o jogo abre e anexa os arquivos à Release em alguns minutos.
 
 ## Créditos e direitos
 
