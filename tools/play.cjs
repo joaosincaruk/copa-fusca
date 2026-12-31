@@ -1,0 +1,7 @@
+// uso: node tools/play.cjs <pasta> <script.js>   (roda o jogo de verdade no Chromium)
+const {chromium}=require('playwright');const http=require('http'),fs=require('fs'),path=require('path');const root=path.join(__dirname,'../public'),out=process.argv[2];const mt={'.js':'text/javascript','.html':'text/html','.json':'application/json','.css':'text/css'};
+const srv=http.createServer((q,r)=>{const f=path.join(root,decodeURI(q.url.split('?')[0]));fs.readFile(f,(e,d)=>{if(e){r.writeHead(404);r.end();return}r.writeHead(200,{'content-type':mt[path.extname(f)]||'application/octet-stream'});r.end(d)})}).listen(0,async()=>{
+ const b=await chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']});const p=await b.newPage({viewport:{width:1280,height:720}});p.on('console',m=>{const t=m.text();if(!/ReadPixels/.test(t))console.log(t.slice(0,500))});p.on('pageerror',e=>console.log('PE',e.stack));p.on('response',r=>r.status()>=400&&console.log(r.status(),r.url()));
+ await p.goto(`http://localhost:${srv.address().port}/index.html${process.env.LIVE?'':'#teste'}`);if(!process.env.LIVE)await p.waitForFunction('window.G&&G.state=="menu"',{timeout:100000});
+ const shot=async n=>{if(!process.env.LIVE)await p.evaluate(()=>new Promise(r=>{G.frame(.016);requestAnimationFrame(()=>r())}));await p.screenshot({path:`${out}/${n}.jpg`,type:'jpeg',quality:85})};
+ try{await require(path.resolve(process.argv[3]))(p,shot)}catch(e){console.log('ERR',e.message)}await b.close();srv.close()});

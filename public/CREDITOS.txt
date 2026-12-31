@@ -1,0 +1,15 @@
+COPA FUSCA REGISTRO - CREDITOS
+
+Modelo 3D do Fusca: "Volkswagen Beetle 1300 1974 (Brazil)", mod para GTA San Andreas
+por LZK / LZK's Workshop. Convertido e repintado para este jogo; as pinturas com marcas
+de terceiros que vinham no mod foram retiradas. Todos os direitos sao do autor do mod.
+
+Mapa do entorno e referencia do tracado: (c) colaboradores do OpenStreetMap, licenca ODbL.
+https://www.openstreetmap.org/copyright
+
+Fontes: Jost (The Jost Project Authors, SIL Open Font License 1.1) e Yellowtail (Apache 2.0).
+Motor grafico: three.js (MIT). Aplicativo: Electron (MIT) e Chromium.
+
+Volkswagen e Fusca sao marcas de seus donos. Projeto de fas, sem fins comerciais e sem
+ligacao com a Volkswagen, com a Prefeitura de Registro ou com o kartodromo.
+Os patrocinadores e pilotos que aparecem no jogo sao inventados.

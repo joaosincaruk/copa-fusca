@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Copa Fusca Registro</title>
+<meta name="claude:search" content="Jogo de corrida 3D de Fusca no Kartódromo de Registro-SP. Corra contra até nove pilotos ou treine sozinho no traçado completo de 1.280 m ou no anel externo, com teclado ou controle. Pista reconstruída de fotos aéreas, com boxes, mata, palmeiras e bandeiras.">
+<link rel="stylesheet" href="style.css"></head><body>
+<canvas id="gl"></canvas>
+<div id="load"><p class="logo">Copa Fusca</p><div class="lb"><i id="lp"></i></div><p id="lt">Aquecendo o boxer…</p></div>
+<main id="menu" hidden><div class="wedge"></div><form class="panel" id="form">
+ <h1><span class="logo">Copa Fusca</span><b>Registro</b></h1>
+ <div class="opts" id="opts"></div>
+ <button class="go" id="go" type="submit">Largar</button><button class="sair" id="sair" type="button" hidden>Sair do jogo</button>
+</form>
+<section class="garage" id="garage" aria-label="Seu Fusca"></section></main>
+<div id="hud" hidden>
+ <div class="pos"><b id="hp">1</b><sup>º</sup><span id="hn">/8</span></div>
+ <div class="lap" id="hl"></div><ol class="board" id="hb"></ol>
+ <div class="times"><div><span>Volta</span><b id="t0"></b></div><div><span>Última</span><b id="t1"></b></div><div><span>Melhor</span><b id="t2"></b></div></div>
+ <canvas id="map" width="360" height="360"></canvas><canvas id="dial" width="440" height="440"></canvas><div id="msg" role="status"></div><div id="hint"></div></div>
+<div id="pause" class="card" hidden><h2>Pausa</h2><table class="keys"><tbody id="keys"></tbody></table><div class="row"><button id="pr">Continuar</button><button id="pn">Recomeçar</button><button id="pm">Menu</button></div></div>
+<div id="res" class="card" hidden><h2 id="rh"></h2><p id="rs"></p><table class="rt"><tbody id="rb"></tbody></table><div class="row"><button id="ra">Correr de novo</button><button id="rm">Menu</button></div></div>
+<script type="module" src="game.js"></script></body></html>

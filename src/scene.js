@@ -1,0 +1,11 @@
+import * as THREE from 'three';
+import {TIMES,skyMat} from './world.js';
+export function setupScene(scene,R,time,Q){const D=TIMES[time];R.outputColorSpace=THREE.SRGBColorSpace;R.toneMapping=THREE.ACESFilmicToneMapping;R.toneMappingExposure=D.exp;R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFShadowMap;
+ const sd=new THREE.Vector3(...D.sun).normalize(),sm=skyMat(),u=sm.uniforms;u.sun.value.copy(sd);u.zen.value.set(...D.zen);u.hor.value.set(...D.hor);u.cl.value=D.cloud;u.sc.value.set(D.sunC);
+ const sky=new THREE.Mesh(new THREE.SphereGeometry(10,40,24),sm);sky.frustumCulled=false;sky.renderOrder=-10;
+ const es=new THREE.Scene(),em=skyMat();em.uniforms.sun.value.copy(sd);em.uniforms.zen.value.copy(u.zen.value);em.uniforms.hor.value.copy(u.hor.value);em.uniforms.cl.value=D.cloud;em.uniforms.sc.value.copy(u.sc.value).multiplyScalar(.35);es.add(new THREE.Mesh(new THREE.SphereGeometry(10,40,24),em));
+ const gm=new THREE.Mesh(new THREE.CircleGeometry(9.5,32).rotateX(-Math.PI/2),new THREE.MeshBasicMaterial({color:0x5c6148}));gm.position.y=-.6;es.add(gm);const tr=new THREE.Mesh(new THREE.CylinderGeometry(9,9,1.5,32,1,true),new THREE.MeshBasicMaterial({color:0x2e3f22,side:THREE.BackSide}));tr.position.y=0;es.add(tr);
+ const pm=new THREE.PMREMGenerator(R),tm=R.toneMapping;R.toneMapping=THREE.NoToneMapping;scene.environment=pm.fromScene(es,.02).texture;R.toneMapping=tm;scene.environmentIntensity=D.env;
+ scene.add(sky);scene.fog=new THREE.FogExp2(D.fog,D.fogD);const h=new THREE.HemisphereLight(...D.hemi);scene.add(h);const sun=new THREE.DirectionalLight(D.sunC,D.sunI);sun.castShadow=true;const n=Q.hi?4096:2048,e=Q.hi?52:38;sun.shadow.mapSize.set(n,n);Object.assign(sun.shadow.camera,{left:-e,right:e,top:e,bottom:-e,near:1,far:260});sun.shadow.bias=-.0002;sun.shadow.normalBias=.035;scene.add(sun,sun.target);
+ const tx=2*e/n,X=new THREE.Vector3(),Y=new THREE.Vector3();{const M=new THREE.Matrix4().lookAt(sd,new THREE.Vector3(),new THREE.Vector3(0,1,0));X.setFromMatrixColumn(M,0);Y.setFromMatrixColumn(M,1)}
+ return{sun,sky,follow(p,cam,ahead){const c=p.clone();if(ahead)c.add(ahead);const a=c.dot(X),b=c.dot(Y);c.addScaledVector(X,Math.round(a/tx)*tx-a).addScaledVector(Y,Math.round(b/tx)*tx-b);sun.target.position.copy(c);sun.position.copy(c).addScaledVector(sd,130);sky.position.copy(cam.position)},tick(t){u.t.value=t}}}

@@ -1,1 +1,75 @@
-# copa-fusca
+# Copa Fusca Registro
+
+Corrida de Fusca no Kartódromo de Registro-SP, para Windows. Você larga em último contra até nove rivais, ou treina sozinho.
+
+## Jogar
+
+1. Abra a aba **Releases** deste repositório e baixe `CopaFuscaRegistro.exe`.
+2. Dê dois cliques. Não precisa instalar nada. A primeira abertura demora um pouco mais, porque o arquivo se descompacta sozinho.
+3. O Windows pode mostrar "O Windows protegeu o computador", porque o executável não tem assinatura digital paga. Clique em **Mais informações** e depois em **Executar assim mesmo**.
+
+Se o antivírus reclamar do arquivo único, baixe `CopaFuscaRegistro-windows.zip`, extraia a pasta e abra o `CopaFuscaRegistro.exe` que está dentro dela.
+
+Requisitos: Windows 10 ou 11 de 64 bits e uma placa de vídeo com WebGL 2 (praticamente qualquer uma dos últimos dez anos). Se ficar lento, use **Gráficos: Baixo**.
+
+## Controles
+
+| Tecla | Ação |
+| --- | --- |
+| Setas ou WASD | acelerar, frear, ré, virar |
+| Espaço | freio de mão |
+| C | trocar câmera (perto, longe, cabine, capô, TV) |
+| B | olhar para trás |
+| R | voltar para a pista |
+| Q / E | reduzir / subir marcha no câmbio manual |
+| M | som |
+| F11 | tela cheia |
+| Esc | pausa |
+
+Controle de Xbox ou compatível: RT acelera, LT freia, A freio de mão, LB/RB marchas, Y câmera, B volta à pista.
+
+## A pista
+
+- **Completo**: 1.281 m, passando pelo miolo.
+- **Anel externo**: 635 m, só a parte de fora.
+
+O contorno do asfalto, as ilhas de grama, as zebras e os pneus foram desenhados por cima da foto aérea do kartódromo, alinhada com uma imagem de satélite (erro de cerca de 1 m). O comprimento foi medido no desenho; não é um número oficial. Boxes, pátio, mata, palmeiras, postes e a BR-116 ao fundo seguem as fotos do lugar. Alturas de prédios, texturas e o que as fotos não mostram são aproximações.
+
+Os mastros com as bandeiras do Brasil, de São Paulo e de Registro ficam no gramado entre a reta e os boxes.
+
+## Mexer no código
+
+Precisa de Node.js 22 ou mais novo.
+
+```bash
+npm install
+```
+
+```bash
+npm start
+```
+
+```bash
+npm run dist
+```
+
+`npm start` abre o jogo; `npm run dist` gera o executável e o zip em `dist/`.
+
+| Pasta | O que tem |
+| --- | --- |
+| `src/game.js` | menu, corrida, câmeras, placar |
+| `src/physics.js` | física do Fusca |
+| `src/ai.js` | pilotos do computador |
+| `src/track.js`, `src/world.js` | pista e cenário |
+| `src/car.js` | carro, pinturas, lista de rivais (`GRID`) |
+| `src/audio.js` | motor boxer e sons, todos sintetizados |
+| `public/assets/` | pista medida, modelos e bandeiras |
+| `tools/` | geração da pista, conversão do mod, testes e empacotamento |
+
+Os scripts `tools/dff_parse.py`, `txd_extract.py`, `car_groups.py` e `make_glb.mjs` só servem para converter de novo o mod original, que não está no repositório.
+
+Para publicar uma versão, crie uma tag `v1.0.1` (por exemplo) e envie ao GitHub: o fluxo em `.github/workflows/release.yml` gera o executável no Windows e o anexa à Release.
+
+## Créditos e direitos
+
+Veja [`public/CREDITOS.txt`](public/CREDITOS.txt). O modelo do Fusca é um mod de GTA San Andreas feito por **LZK / LZK's Workshop**, e a licença dele não autoriza claramente a redistribuição. Mantenha o repositório privado, entre amigos, ou peça autorização ao autor antes de torná-lo público.

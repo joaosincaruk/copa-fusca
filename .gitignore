@@ -1,0 +1,5 @@
+node_modules/
+dist/
+public/test.js
+__pycache__/
+*.log
